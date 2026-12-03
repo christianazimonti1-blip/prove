@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maria Grazia Grizzi · Web Content Writer &amp; Copywriter</title>
+<meta name="description" content="Portfolio e blog di Maria Grazia Grizzi: scrittura per il web, copywriting e comunicazione digitale.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,600;9..144,800&amp;family=Jost:wght@300;400;500&amp;display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#f6efe6;--mut:#b9afa6;--acc:#ff8a5c;--bg:#14101f;--serif:'Fraunces',Georgia,serif;--sans:'Jost',system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html,body{margin:0;background:var(--bg)}
+body{font:300 17px/1.7 var(--sans);color:var(--ink);overflow-x:hidden}
+body.nogl{background:linear-gradient(160deg,#14101f,#2a1620 50%,#10202a)}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
+#bar{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:3px;width:100%;background:var(--acc);transform-origin:0 50%;transform:scaleX(0);z-index:30}
+nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(18px,5vw,60px)}
+.logo{font:600 20px var(--serif);text-decoration:none;color:var(--ink)}
+nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;font-size:13px;letter-spacing:.18em;text-transform:uppercase}
+nav a{color:var(--ink);text-decoration:none;opacity:.7;transition:opacity .3s,color .3s}nav a:hover,nav a.on{opacity:1;color:var(--acc)}
+#hud{position:fixed;left:clamp(18px,5vw,60px);bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:20;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--mut)}
+.s{position:relative;z-index:2;min-height:100vh;padding:15vh clamp(20px,7vw,110px) 12vh;display:flex;flex-direction:column;justify-content:center}
+.w{max-width:1100px;width:100%;margin:0 auto}
+.ln{overflow:hidden;padding:.1em 0 .16em}.ln>span{display:block}
+h1,h2,h3{font-family:var(--serif);margin:0;line-height:1.05}
+h1{font-size:clamp(46px,10.5vw,150px);font-weight:800;letter-spacing:-.03em}
+h1 .ln:nth-child(2){color:var(--acc)}
+h2{font-size:clamp(34px,6vw,76px);font-weight:600;margin-bottom:30px}
+.eb{font-size:12px;letter-spacing:.35em;text-transform:uppercase;color:var(--acc);font-weight:500;margin-bottom:16px}
+.sub{font-size:clamp(17px,2vw,23px);color:var(--mut);max-width:600px;margin:26px 0 34px}
+.btn{display:inline-block;padding:15px 28px;border-radius:99px;border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;font:500 14px var(--sans);letter-spacing:.08em;margin:0 12px 12px 0;cursor:pointer;background:transparent;transition:background .3s,color .3s,border-color .3s}
+.btn.p{background:var(--ink);color:#14101f}.btn:hover{background:var(--acc);border-color:var(--acc);color:#14101f}
+.g{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:24px;padding:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;perspective:1000px}
+.card{transition:border-color .3s;transform-style:preserve-3d}.card:hover{border-color:var(--acc)}
+.card h3{font-size:23px;margin:10px 0 8px}.card p{margin:0;color:var(--mut);font-size:15px}
+.tag{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--acc);font-weight:500}
+.more{display:inline-block;margin-top:16px;color:var(--acc);text-decoration:none;font-weight:500;font-size:14px}
+.two{display:grid;grid-template-columns:1.2fr 1fr;gap:5vw;align-items:center}
+.two p{font-size:clamp(18px,1.9vw,21px);color:#e8dfd5;margin:0 0 18px}
+.mono{font:800 70px var(--serif);color:var(--acc);margin-bottom:10px}
+.chip{display:block;padding:12px 0;border-top:1px solid rgba(255,255,255,.14);color:var(--mut);font-size:15px}.chip b{color:var(--ink);font-weight:500;display:block}
+.tl{display:grid;gap:18px;margin-bottom:30px}.tl h3{font-size:21px}.tl p{margin:4px 0 0;color:var(--mut);font-size:15px}
+form{display:grid;gap:14px;max-width:560px}
+input,textarea{font:inherit;padding:15px 18px;border-radius:14px;border:1.5px solid rgba(255,255,255,.2);background:rgba(0,0,0,.25);color:var(--ink);width:100%}
+input:focus,textarea:focus{outline:none;border-color:var(--acc)}
+footer{position:relative;z-index:2;text-align:center;padding:26px;color:var(--mut);font-size:13px}
+@media(max-width:800px){.two{grid-template-columns:1fr}nav ul{display:none}}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas><div id="bar"></div>
+<nav><a class="logo" href="#hero">M. G. Grizzi</a><ul><li><a href="#chi">Chi sono</a></li><li><a href="#servizi">Servizi</a></li><li><a href="#articoli">Articoli</a></li><li><a href="#percorso">Percorso</a></li><li><a href="#contatti">Contatti</a></li></ul></nav>
+<div id="hud"><span id="cn">01</span> / 06</div>
+
+<section class="s" id="hero"><div class="w">
+ <div class="eb" data-r>Portfolio &amp; Blog</div>
+ <h1><div class="ln">Maria Grazia</div><div class="ln">Grizzi</div></h1>
+ <p class="sub" data-r>Web Content Writer, Copywriter e studentessa di Comunicazione Pubblica e d’Impresa.</p>
+ <div data-r><a class="btn p" href="#articoli">Leggi i miei articoli</a><a class="btn" href="#contatti">Contattami</a></div>
+</div></section>
+
+<section class="s" id="chi"><div class="w two">
+ <div><div class="eb" data-r>Chi sono</div><h2><div class="ln">Parole chiare,</div><div class="ln">per chi legge.</div></h2>
+ <p data-r color="black">Ciao, sono Maria Grazia! Frequento il terzo anno di Comunicazione Pubblica e d’Impresa presso Sapienza Università di Roma. Mi occupo di scrittura per il web, copywriting e comunicazione digitale: trasformo argomenti complessi in testi chiari, scorrevoli e pensati per chi legge.</p>
+ <p data-r>Dai comunicati stampa ai piani editoriali per i social, fino ad articoli di approfondimento su attualità, cultura, sport e lifestyle, lavoro con metodo, precisione e massima puntualità nelle consegne.</p></div>
+ <div class="g card" data-r data-t><div class="mono">MG</div><span class="chip"><b>Sapienza Università di Roma</b>Comunicazione Pubblica e d’Impresa · L-20</span><span class="chip"><b>Inglese B1</b>Certificazione Cambridge</span><span class="chip"><b>Spagnolo B1</b>Italiano madrelingua</span></div>
+</div></section>
+
+<section class="s" id="servizi"><div class="w">
+ <div class="eb" data-r>Servizi</div><h2><div class="ln">Cosa posso scrivere</div><div class="ln">per te</div></h2>
+ <div class="grid">
+  <div class="g card" data-r data-t><span class="tag">01</span><h3>Articoli SEO &amp; Blog Post</h3><p>Testi informativi, guide e approfondimenti originali, ben strutturati e facili da leggere.</p></div>
+  <div class="g card" data-r data-t><span class="tag">02</span><h3>Copywriting &amp; Social</h3><p>Piani editoriali, caption efficaci e contenuti mirati per pagine e brand.</p></div>
+  <div class="g card" data-r data-t><span class="tag">03</span><h3>Comunicati &amp; Testi istituzionali</h3><p>Redazione di comunicati, sintesi e rielaborazione di contenuti complessi.</p></div>
+  <div class="g card" data-r data-t><span class="tag">04</span><h3>Lingue</h3><p>Italiano (madrelingua), Inglese B1 certificato Cambridge, Spagnolo B1.</p></div>
+ </div></div></section>
+
+<section class="s" id="articoli"><div class="w">
+ <div class="eb" data-r>Portfolio &amp; Articoli</div><h2><div class="ln">Il mio blog</div></h2>
+ <div class="grid">
+  <article class="g card" data-r data-t><span class="tag">Progetto universitario</span><h3>Comunicazione UE</h3><p>Comunicato stampa e piano social realizzati sui valori dell’Unione Europea.</p><a class="more" href="#contatti">Leggi il progetto →</a></article>
+  <article class="g card" data-r data-t><span class="tag">Sport · Calcio</span><h3>Analisi di un match</h3><p>Tattica, racconto della partita e focus su un protagonista.</p><a class="more" href="#contatti">Leggi l’articolo →</a></article>
+  <article class="g card" data-r data-t><span class="tag">Lifestyle · Viaggi</span><h3>Una città spagnola in 48 ore</h3><p>Guida rapida e racconto emozionale, tra cultura e sapori.</p><a class="more" href="#contatti">Leggi l’articolo →</a></article>
+  <article class="g card" data-r data-t><span class="tag">Comunicazione &amp; Digitale</span><h3>Comunicare chiaro, oggi</h3><p>Un breve pezzo divulgativo su come farsi capire online.</p><a class="more" href="#contatti">Leggi l’articolo →</a></article>
+ </div></div></section>
+
+<section class="s" id="percorso"><div class="w">
+ <div class="eb" data-r>Esperienze e Formazione</div><h2><div class="ln">Il mio percorso</div></h2>
+ <div class="tl">
+  <div class="g" data-r><h3>Laurea Triennale in Comunicazione Pubblica e d’Impresa (L-20)</h3><p>Sapienza Università di Roma · in corso</p></div>
+  <div class="g" data-r><h3>Progetti universitari</h3><p>Comunicazione, interviste sul campo e redazione editoriale.</p></div>
+  <div class="g" data-r><h3>Scrutatrice di seggio elettorale</h3><p>Comune di Anzio · precisione, gestione delle procedure e affidabilità.</p></div>
+ </div>
+ <div data-r><a class="btn p" href="#contatti">Scarica il mio CV in PDF</a></div>
+</div></section>
+
+<section class="s" id="contatti"><div class="w">
+ <div class="eb" data-r>Contatti</div><h2><div class="ln">Lavoriamo insieme?</div></h2>
+ <p data-r style="color:var(--mut);max-width:520px;margin:0 0 24px">Hai bisogno di un articolo o di una collaborazione editoriale? Scrivimi qui.</p>
+ <form class="g" id="f" data-r>
+  <input name="n" placeholder="Nome" required aria-label="Nome"><input name="e" type="email" placeholder="Email" required aria-label="Email"><textarea name="m" rows="4" placeholder="Messaggio" required aria-label="Messaggio"></textarea>
+  <button class="btn p" type="submit">Invia messaggio</button>
+ </form>
+</div></section>
+<footer>Copyright © 2026 Maria Grazia Grizzi – Tutti i diritti riservati.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+<script>
+(function(){
+var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+gsap.registerPlugin(ScrollTrigger);
+var lenis=null;
+if(!rm&&window.Lenis){lenis=new Lenis({duration:1.4,easing:function(t){return Math.min(1,1.001-Math.pow(2,-10*t))}});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(function(t){lenis.raf(t*1000)});gsap.ticker.lagSmoothing(0)}
+/* testo: maschere e rivelazioni */
+$$('.ln').forEach(function(l){l.innerHTML='<span>'+l.innerHTML+'</span>'});
+if(!rm){
+ gsap.set('.ln>span',{yPercent:115});gsap.set('[data-r]',{autoAlpha:0,y:50});
+ ScrollTrigger.batch('.s',{start:'top 70%',once:true,onEnter:function(b){b.forEach(function(s){
+  gsap.to(s.querySelectorAll('.ln>span'),{yPercent:0,duration:1.3,ease:'power3.out',stagger:.12});
+  gsap.to(s.querySelectorAll('[data-r]'),{autoAlpha:1,y:0,duration:1.1,ease:'power3.out',stagger:.12,delay:.2});})}});
+ gsap.to('#hero .ln>span',{yPercent:0,duration:1.4,ease:'power3.out',stagger:.14,delay:.2});
+ gsap.to('#hero [data-r]',{autoAlpha:1,y:0,duration:1.1,ease:'power3.out',stagger:.12,delay:.6});
+ $$('[data-t]').forEach(function(c){
+  c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();gsap.to(c,{rotationY:((e.clientX-r.left)/r.width-.5)*14,rotationX:-((e.clientY-r.top)/r.height-.5)*14,transformPerspective:800,duration:.5,ease:'power3.out'})});
+  c.addEventListener('pointerleave',function(){gsap.to(c,{rotationX:0,rotationY:0,duration:.8,ease:'expo.out'})});
+ });
+}
+/* scena 3D */
+var gl=true,R,scn,cam,pages=[],rings,pts,L1,pal=[[0x14101f,0xff8a5c],[0x2a1620,0xffb86b],[0x10202a,0x6bd6ff],[0x1d1a10,0xf4d35e],[0x1a1430,0xc28bff],[0x0f1a1a,0x7bffcf]];
+var col=new THREE.Color(pal[0][0]),acc=new THREE.Color(pal[0][1]),tc=new THREE.Color(),ta=new THREE.Color();
+var LEN=150;
+function px(z){return Math.sin(z*.06)*3}function py(z){return Math.cos(z*.045)*1.2}
+try{
+ R=new THREE.WebGLRenderer({canvas:$('#gl'),antialias:true,powerPreference:'high-performance'});
+ R.setPixelRatio(Math.min(devicePixelRatio,1.5));
+ scn=new THREE.Scene();scn.fog=new THREE.Fog(col.getHex(),8,58);
+ cam=new THREE.PerspectiveCamera(60,1,.1,120);
+ scn.add(new THREE.AmbientLight(0xffffff,.55));
+ L1=new THREE.PointLight(0xffffff,1.6,40);scn.add(L1);
+ var dl=new THREE.DirectionalLight(0xffffff,.6);dl.position.set(3,5,2);scn.add(dl);
+ var accents=['#ff8a5c','#ffb86b','#6bd6ff','#f4d35e','#c28bff'],mats=accents.map(function(a){
+  var c=document.createElement('canvas');c.width=256;c.height=340;var x=c.getContext('2d');
+  x.fillStyle='#f4ede2';x.fillRect(0,0,256,340);x.fillStyle=a;x.fillRect(22,26,110,12);x.fillStyle='#2b2620';x.fillRect(22,48,170,7);
+  for(var i=0;i<14;i++){x.fillStyle='rgba(43,38,32,.55)';x.fillRect(22,76+i*18,120+Math.random()*100,4)}
+  var t=new THREE.CanvasTexture(c);return new THREE.MeshStandardMaterial({map:t,emissive:0xffffff,emissiveMap:t,emissiveIntensity:.22,roughness:.85});
+ });
+ var geo=new THREE.BoxGeometry(1.5,2,.03);
+ for(var i=0;i<70;i++){
+  var z=-4-Math.random()*(LEN+20),side=Math.random()<.5?-1:1,m=new THREE.Mesh(geo,mats[i%5]);
+  m.position.set(px(z)+side*(2.8+Math.random()*7),py(z)+(Math.random()-.5)*7,z);
+  m.rotation.set((Math.random()-.5)*.8,Math.random()*Math.PI,(Math.random()-.5)*.6);
+  var s=.8+Math.random()*1.4;m.scale.set(s,s,s);
+  m.userData={sp:(Math.random()-.5)*.6,ph:Math.random()*6,by:m.position.y};pages.push(m);scn.add(m);
+ }
+ rings=new THREE.Group();var rm1=new THREE.MeshBasicMaterial({color:acc.getHex(),fog:true});rings.userData.m=rm1;
+ for(var k=0;k<9;k++){var r=new THREE.Mesh(new THREE.TorusGeometry(3.4,.03,8,80),rm1),z2=-12-k*17;r.position.set(px(z2),py(z2),z2);r.rotation.z=k;rings.add(r)}
+ scn.add(rings);
+ var pg=new THREE.BufferGeometry(),pa=new Float32Array(900);
+ for(var j=0;j<300;j++){var zz=-Math.random()*LEN;pa[j*3]=px(zz)+(Math.random()-.5)*20;pa[j*3+1]=py(zz)+(Math.random()-.5)*12;pa[j*3+2]=zz}
+ pg.setAttribute('position',new THREE.BufferAttribute(pa,3));
+ pts=new THREE.Points(pg,new THREE.PointsMaterial({size:.07,color:acc.getHex(),transparent:true,opacity:.8}));scn.add(pts);
+ var rs=function(){R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()};
+ rs();addEventListener('resize',rs);
+}catch(e){gl=false;document.body.classList.add('nogl')}
+/* ciclo */
+var secs=$$('.s'),tops=[],sp=0,mx=0,my=0,tx=0,ty=0,links=$$('nav ul a'),bar=$('#bar'),cn=$('#cn'),idx=-1;
+function meas(){tops=secs.map(function(s){return s.offsetTop})}meas();addEventListener('resize',meas);addEventListener('load',meas);
+addEventListener('pointermove',function(e){tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5});
+gsap.ticker.add(function(t){
+ var y=window.scrollY,h=document.documentElement.scrollHeight-innerHeight,p=h>0?y/h:0;
+ sp+=(p-sp)*(rm?1:.07);mx+=(tx-mx)*.05;my+=(ty-my)*.05;
+ bar.style.transform='scaleX('+p+')';
+ var i=0;tops.forEach(function(o,k){if(y+innerHeight*.5>=o)i=k});
+ if(i!==idx){idx=i;cn.textContent='0'+(i+1);links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+secs[i].id)})}
+ if(!gl)return;
+ tc.setHex(pal[idx][0]);ta.setHex(pal[idx][1]);col.lerp(tc,.04);acc.lerp(ta,.04);
+ scn.fog.color.copy(col);R.setClearColor(col);rings.userData.m.color.copy(acc);pts.material.color.copy(acc);L1.color.copy(acc);
+ document.documentElement.style.setProperty('--acc','#'+acc.getHexString());document.documentElement.style.setProperty('--bg','#'+col.getHexString());
+ var z=-sp*LEN;cam.position.set(px(z)+mx*1.4,py(z)-my*.9,z);cam.lookAt(px(z-10),py(z-10),z-10);cam.rotation.z+=Math.sin(sp*12)*.03;
+ L1.position.set(cam.position.x,cam.position.y+1,cam.position.z-3);
+ if(!rm)pages.forEach(function(m){m.rotation.y+=m.userData.sp*.01;m.position.y=m.userData.by+Math.sin(t*.4+m.userData.ph)*.3});
+ rings.children.forEach(function(r,k){r.rotation.z+=.0015*(k%2?1:-1)});
+ R.render(scn,cam);
+});
+$('#f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(e.target);location.href='mailto:mariagraziagrizzio@gmail.com?subject='+encodeURIComponent('Contatto dal portfolio: '+d.get('n'))+'&body='+encodeURIComponent(d.get('m')+'\n\n'+d.get('e'))});
+$$('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var t=$(a.getAttribute('href'));if(!t)return;e.preventDefault();lenis?lenis.scrollTo(t,{duration:2}):t.scrollIntoView({behavior:rm?'auto':'smooth'})})});
+})();
+</script>
+</body>
+</html>
