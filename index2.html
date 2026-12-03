@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maria Grazia Grizzi – Scrittura per il web</title>
+<meta name="description" content="Portfolio e blog di Maria Grazia Grizzi: web content writing, copywriting e comunicazione digitale.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400;1,6..96,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --wine:#60071D; --wine-2:#82203A; --wine-3:#012F1D; --beige:#E4CDCF; --beige-2:#D2B5B9; --rose:#D9A7AD;
+  --serif:"Bodoni Moda","Didot",Georgia,serif; --sans:"DM Sans","Helvetica Neue",Arial,sans-serif;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--beige:#E4CDCF;--beige-2:#D2B5B9}}
+:root[data-theme="dark"]{--beige:#E4CDCF;--beige-2:#D2B5B9}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--wine);color:var(--beige);font:300 18px/1.6 var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;line-height:1}
+p{margin:0 0 1em}
+
+/* cursore */
+.cur{position:fixed;left:0;top:0;width:18px;height:18px;border-radius:50%;background:var(--beige);mix-blend-mode:difference;pointer-events:none;z-index:50;transform:translate(-50%,-50%);transition:width .3s,height .3s;display:none}
+.cur.big{width:78px;height:78px}
+@media(hover:hover) and (pointer:fine){.cur{display:block}}
+
+nav{position:fixed;inset:0 0 auto 0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top,0px)) clamp(18px,4vw,48px) 14px;background:color-mix(in srgb,var(--wine-3) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(241,230,211,.14);color:var(--beige)}
+nav a{text-decoration:none;font-size:15px}
+nav .lg{font:italic 600 22px var(--serif)}
+nav div{display:flex;gap:26px}
+@media(max-width:700px){nav div a:nth-child(-n+3){display:none}}
+.bar{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--rose);transform-origin:0 0;transform:scaleX(0);z-index:60}
+
+/* hero */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;
+  background:radial-gradient(520px circle at var(--mx,70%) var(--my,35%),var(--wine-2),transparent 70%),var(--wine)}
+.hero .top{padding:calc(110px + env(safe-area-inset-top,0px)) clamp(18px,4vw,48px) 0;max-width:30ch;font:italic 400 clamp(18px,2vw,24px)/1.4 var(--serif);color:var(--beige-2)}
+.name{padding:0 clamp(10px,3vw,40px);font-size:clamp(52px,13.5vw,210px);letter-spacing:-.03em;line-height:.92;font-weight:400}
+.name .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.name .ln:nth-child(2){font-style:italic;text-align:right;color:var(--rose)}
+.name .ch{display:inline-block;will-change:transform}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap;padding:36px clamp(18px,4vw,48px) 0}
+.btn{display:inline-block;padding:15px 30px;border:1px solid var(--beige);border-radius:999px;text-decoration:none;font-size:16px;background:transparent;color:var(--beige);font-family:var(--sans);cursor:pointer;transition:background .3s,color .3s}
+.btn:hover,.btn.fill{background:var(--beige);color:var(--wine)}
+.btn.fill:hover{background:transparent;color:var(--beige)}
+.mq{overflow:hidden;border-top:1px solid rgba(241,230,211,.3);margin-top:48px;padding:16px 0;white-space:nowrap}
+.mq div{display:inline-block;animation:mq 28s linear infinite;font:italic 400 clamp(24px,3.4vw,44px) var(--serif)}
+.mq span{margin:0 .6em}
+.mq b{font-weight:400;color:var(--rose)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* manifesto: parole che si accendono */
+.man{background:var(--beige);color:var(--wine-3);padding:clamp(90px,16vw,200px) clamp(18px,6vw,80px)}
+.man p{font:400 clamp(30px,4.8vw,68px)/1.15 var(--serif);max-width:22ch;margin:0 0 1.2em;letter-spacing:-.012em}
+.man p .w{opacity:.14;display:inline-block;margin-right:.22em}
+.man small{display:block;font:300 18px/1.7 var(--sans);max-width:56ch;color:#5B2A35;border-top:1px solid rgba(74,17,32,.25);padding-top:34px}
+.langs{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.langs span{border:1px solid rgba(74,17,32,.4);border-radius:999px;padding:6px 16px;font-size:15px}
+
+/* servizi */
+.svc{background:var(--wine-3);padding:clamp(80px,12vw,150px) 0}
+.svc h2{font-size:clamp(34px,5.2vw,72px);padding:0 clamp(18px,6vw,80px);margin-bottom:.9em;letter-spacing:-.015em}
+.row{display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center;padding:34px clamp(18px,6vw,80px);border-top:1px solid rgba(241,230,211,.22);position:relative;overflow:hidden;transition:color .5s}
+.row::before{content:"";position:absolute;inset:0;background:var(--beige);transform:translateY(101%);transition:transform .55s cubic-bezier(.7,0,.2,1);z-index:0}
+.row>*{position:relative;z-index:1}
+.row:hover{color:var(--wine-3)}
+.row:hover::before{transform:none}
+.row h3{font-size:clamp(24px,3.2vw,44px);letter-spacing:-.01em;line-height:1.1}
+.row p{margin:0;color:inherit;opacity:.85}
+.svc .row:last-child{border-bottom:1px solid rgba(241,230,211,.22)}
+@media(max-width:760px){.row{grid-template-columns:1fr;gap:10px}}
+
+/* articoli: scroll orizzontale bloccato */
+.hs{background:var(--beige);color:var(--wine-3);overflow:hidden;position:relative}
+.hs .head{position:absolute;left:clamp(18px,6vw,80px);top:calc(92px + env(safe-area-inset-top,0px));z-index:2;max-width:min(560px,70vw)}
+.hs h2{font-size:clamp(34px,5.2vw,72px);letter-spacing:-.015em}
+.hs .head p{margin:10px 0 0;color:#5B2A35;max-width:34ch;font-size:16px}
+.track{display:flex;gap:28px;height:100svh;align-items:flex-end;padding:0 clamp(18px,6vw,80px) clamp(40px,8vh,90px);width:max-content}
+.track .pad{flex:0 0 min(42vw,520px)}
+.card{flex:0 0 min(78vw,480px);height:min(calc(100svh - 300px),460px);min-height:340px;border-radius:10px;padding:32px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;background:var(--wine);color:var(--beige);transform-style:preserve-3d;will-change:transform;position:relative;overflow:hidden}
+.card:nth-child(even){background:var(--beige-2);color:var(--wine-3);outline:1px solid rgba(74,17,32,.3);outline-offset:-1px}
+.card .g{display:none}
+.card h3{font-size:clamp(26px,2.8vw,38px);letter-spacing:-.01em;line-height:1.12;margin-bottom:14px}
+.card p{margin:0;font-size:16px;opacity:.85;max-width:32ch}
+.card .t{font:italic 400 19px var(--serif);opacity:.85}
+.card .go{font-size:15px;border-bottom:1px solid currentColor;align-self:flex-start;margin-top:18px}
+@media(max-width:700px){.hs .head p{display:none}}
+
+/* percorso */
+.path{background:var(--wine);padding:clamp(80px,12vw,150px) clamp(18px,6vw,80px)}
+.path h2{font-size:clamp(34px,5.2vw,72px);letter-spacing:-.015em;margin-bottom:1em}
+.tl{position:relative;max-width:900px;margin-left:auto;padding-left:44px}
+.tl::before{content:"";position:absolute;left:6px;top:0;bottom:0;width:1px;background:rgba(241,230,211,.25)}
+.tl .ln{position:absolute;left:6px;top:0;bottom:0;width:2px;background:var(--rose);transform-origin:0 0;transform:scaleY(0)}
+.step{position:relative;padding:0 0 54px}
+.step::before{content:"";position:absolute;left:-44px;top:10px;width:13px;height:13px;border-radius:50%;background:var(--wine);border:2px solid var(--rose)}
+.step em{font:italic 400 22px var(--serif);color:var(--rose)}
+.step h3{font-size:clamp(24px,2.8vw,36px);line-height:1.15;margin:8px 0 10px}
+.step p{opacity:.8;max-width:56ch;margin:0}
+
+/* contatti */
+.contact{background:var(--beige);color:var(--wine-3);padding:clamp(80px,12vw,150px) clamp(18px,6vw,80px) 40px;overflow:hidden}
+.contact .big{font:italic 400 clamp(48px,11vw,170px)/1.05 var(--serif);letter-spacing:-.025em;color:var(--wine);margin-bottom:.5em;white-space:nowrap}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,7vw,100px)}
+.contact a.mail{font:italic 400 clamp(22px,3vw,36px)/1.2 var(--serif);word-break:break-word}
+.contact ul{list-style:none;padding:0;margin:20px 0 0}
+form{display:grid;gap:20px}
+label{display:grid;gap:4px;font-size:15px;color:#5B2A35}
+input,textarea{font:300 18px var(--sans);background:transparent;color:var(--wine-3);border:0;border-bottom:1px solid rgba(74,17,32,.5);padding:10px 0;border-radius:0}
+input:focus,textarea:focus{outline:none;border-bottom-color:var(--wine)}
+textarea{min-height:110px;resize:vertical}
+.contact .btn{border-color:var(--wine);color:var(--beige);background:var(--wine);justify-self:start}
+.contact .btn:hover{background:transparent;color:var(--wine)}
+.note{min-height:1.4em;margin:0;font-size:15px}
+footer{margin-top:60px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:15px;color:#5B2A35;padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(max-width:800px){.cg{grid-template-columns:1fr}}
+
+/* palette: bordeaux #60071D prevale, verde #012F1D e rosa #E4CDCF in contrasto */
+.man{color:var(--wine)}
+.man small{color:var(--wine-3);border-top-color:rgba(96,7,29,.3)}
+.langs span{border-color:rgba(1,47,29,.45)}
+.svc{background:var(--wine)}
+.hs{color:var(--wine)}
+.hs .head p{color:var(--wine-3)}
+.card:nth-child(even){background:var(--wine-3);color:var(--beige);outline:none}
+.path{background:var(--wine-3)}
+.step::before{background:var(--wine-3)}
+.contact{background:var(--wine);color:var(--beige)}
+.contact .big{color:var(--beige)}
+.contact label{color:var(--beige-2)}
+.contact input,.contact textarea{color:var(--beige);border-bottom-color:rgba(228,205,207,.55)}
+.contact input:focus,.contact textarea:focus{border-bottom-color:var(--beige)}
+.contact .btn{background:var(--beige);color:var(--wine);border-color:var(--beige)}
+.contact .btn:hover{background:transparent;color:var(--beige)}
+.contact footer{color:var(--beige-2)}
+@media(prefers-reduced-motion:reduce){.mq div{animation:none}.man p .w{opacity:1}}
+</style>
+</head>
+<body>
+<div class="bar" id="bar"></div>
+<div class="cur" id="cur"></div>
+<nav>
+  <a class="lg" href="#top">M.G.G.</a>
+  <div><a href="#chi-sono">Chi sono</a><a href="#servizi">Cosa scrivo</a><a href="#articoli">Articoli</a><a href="#percorso">Percorso</a><a href="#contatti">Contatti</a></div>
+</nav>
+
+<header class="hero" id="top">
+  <p class="top">Web content writer, copywriter e studentessa di Comunicazione Pubblica e d’Impresa.</p>
+  <div>
+    <h1 class="name" id="name" aria-label="Maria Grazia Grizzi"><span class="ln" aria-hidden="true">Maria Grazia</span><span class="ln" aria-hidden="true">Grizzi</span></h1>
+    <div class="cta"><a class="btn fill" href="#articoli">Leggi i miei articoli</a><a class="btn" href="#contatti">Contattami</a></div>
+    <div class="mq" aria-hidden="true"><div>
+      <span>Articoli SEO</span><b>✦</b><span>Copywriting</span><b>✦</b><span>Comunicati stampa</span><b>✦</b><span>Piani editoriali</span><b>✦</b><span>Blog post</span><b>✦</b>
+      <span>Articoli SEO</span><b>✦</b><span>Copywriting</span><b>✦</b><span>Comunicati stampa</span><b>✦</b><span>Piani editoriali</span><b>✦</b><span>Blog post</span><b>✦</b>
+    </div></div>
+  </div>
+</header>
+
+<section class="man" id="chi-sono">
+  <p id="manifesto">Trasformo argomenti complessi in testi chiari, scorrevoli e pensati per chi legge.</p>
+  <small>
+    <span style="display:block;margin-bottom:1em">Ciao, sono Maria Grazia! Frequento il terzo anno di Comunicazione Pubblica e d’Impresa presso Sapienza Università di Roma. Mi occupo di scrittura per il web, copywriting e comunicazione digitale.</span>
+    Dai comunicati stampa ai piani editoriali per i social, fino ad articoli di approfondimento su attualità, cultura, sport e lifestyle, lavoro con metodo, precisione e massima puntualità nelle consegne.
+    <span class="langs"><span>Italiano, madrelingua</span><span>Inglese B1, Cambridge</span><span>Spagnolo B1</span></span>
+  </small>
+</section>
+
+<section class="svc" id="servizi">
+  <h2>Cosa posso scrivere per te</h2>
+  <div class="row"><h3>Articoli SEO e blog post</h3><p>Testi informativi, guide e approfondimenti originali, ben strutturati e facili da leggere.</p></div>
+  <div class="row"><h3>Copywriting e testi social</h3><p>Piani editoriali, caption efficaci e contenuti mirati per pagine e brand.</p></div>
+  <div class="row"><h3>Comunicati stampa e testi istituzionali</h3><p>Redazione di comunicati, sintesi e rielaborazione di contenuti complessi.</p></div>
+</section>
+
+<section class="hs" id="articoli">
+  <div class="head"><h2>Portfolio e articoli</h2><p>Scorri per sfogliare. Il blog si aggiorna con nuovi pezzi.</p></div>
+  <div class="track" id="track">
+    <div class="pad"></div>
+    <a class="card" href="#contatti"><span class="t">Progetto universitario</span><div><h3>Comunicazione UE</h3><p>Comunicato stampa e piano social costruiti attorno ai valori dell’Unione Europea.</p><span class="go">Richiedi l’estratto</span></div><span class="g" aria-hidden="true">E</span></a>
+    <a class="card" href="#contatti"><span class="t">Sport, calcio</span><div><h3>Il calcio raccontato da vicino</h3><p>Analisi e racconto di un match, tra tattica e protagonisti.</p><span class="go">In arrivo</span></div><span class="g" aria-hidden="true">C</span></a>
+    <a class="card" href="#contatti"><span class="t">Lifestyle e viaggi</span><div><h3>Una città spagnola in un weekend</h3><p>Una guida rapida, informativa ed emozionale, per partire con il passo giusto.</p><span class="go">In arrivo</span></div><span class="g" aria-hidden="true">V</span></a>
+    <a class="card" href="#contatti"><span class="t">Comunicazione e digitale</span><div><h3>Comunicare con chiarezza oggi</h3><p>Un breve articolo divulgativo su come farsi capire online.</p><span class="go">In arrivo</span></div><span class="g" aria-hidden="true">D</span></a>
+  </div>
+</section>
+
+<section class="path" id="percorso">
+  <h2>Esperienze e formazione</h2>
+  <div class="tl" id="tl"><div class="ln" id="ln"></div>
+    <div class="step"><em>In corso</em><h3>Laurea triennale in Comunicazione Pubblica e d’Impresa (L-20)</h3><p>Sapienza Università di Roma.</p></div>
+    <div class="step"><em>Università</em><h3>Progetti di comunicazione, interviste sul campo, redazione editoriale</h3><p>Lavori di scrittura e produzione di contenuti realizzati durante gli studi.</p></div>
+    <div class="step"><em>Comune di Anzio</em><h3>Scrutatrice di seggio elettorale</h3><p>Precisione, gestione delle procedure e affidabilità.</p></div>
+    <a class="btn fill" href="mailto:mariagraziagrizzio@gmail.com?subject=Richiesta%20CV">Richiedi il mio CV in PDF</a>
+  </div>
+</section>
+
+<section class="contact" id="contatti">
+  <div class="big" id="big">Scriviamoci</div>
+  <div class="cg">
+    <div>
+      <p>Hai bisogno di un articolo o di una collaborazione editoriale? Scrivimi qui.</p>
+      <a class="mail" href="mailto:mariagraziagrizzio@gmail.com">mariagraziagrizzio@gmail.com</a>
+      <ul><li><a href="https://wa.me/393920863409">WhatsApp: +39 392 086 3409</a></li></ul>
+    </div>
+    <form id="f">
+      <label>Nome<input name="n" required autocomplete="name"></label>
+      <label>Email<input name="e" type="email" required autocomplete="email"></label>
+      <label>Messaggio<textarea name="m" required></textarea></label>
+      <button class="btn" type="submit">Invia il messaggio</button>
+      <p class="note" id="note" role="status"></p>
+    </form>
+  </div>
+  <footer><span>© 2026 Maria Grazia Grizzi</span><span>Scrittura per il web</span></footer>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $=function(s){return document.querySelector(s)};
+  // progress
+  var bar=$('#bar');
+  addEventListener('scroll',function(){var h=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+(h>0?scrollY/h:0)+')'},{passive:true});
+  // form
+  $('#f').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(e.target);
+    location.href='mailto:mariagraziagrizzio@gmail.com?subject='+encodeURIComponent('Messaggio dal portfolio')+'&body='+encodeURIComponent('Nome: '+d.get('n')+'\nEmail: '+d.get('e')+'\n\n'+d.get('m'));
+    $('#note').textContent='Si apre il tuo programma di posta con il messaggio pronto da inviare.'});
+  // cursore + bagliore hero
+  var cur=$('#cur'),hero=$('.hero');
+  addEventListener('mousemove',function(e){cur.style.transform='translate('+e.clientX+'px,'+e.clientY+'px) translate(-50%,-50%)'});
+  document.querySelectorAll('a,button,.row,.card').forEach(function(el){el.addEventListener('mouseenter',function(){cur.classList.add('big')});el.addEventListener('mouseleave',function(){cur.classList.remove('big')})});
+  hero.addEventListener('mousemove',function(e){var r=hero.getBoundingClientRect();hero.style.setProperty('--mx',(e.clientX-r.left)+'px');hero.style.setProperty('--my',(e.clientY-r.top)+'px')});
+  if(reduce||!window.gsap||!window.ScrollTrigger)return;
+  gsap.registerPlugin(ScrollTrigger);
+  // nome: lettere che salgono
+  document.querySelectorAll('#name .ln').forEach(function(l){var t=l.textContent;l.textContent='';
+    t.split('').forEach(function(c){var s=document.createElement('span');s.className='ch';s.textContent=c===' '?'\u00a0':c;l.appendChild(s)})});
+  gsap.from('#name .ch',{yPercent:115,rotate:6,duration:1.2,ease:'expo.out',stagger:.04,delay:.15});
+  gsap.from('.hero .top,.hero .cta,.mq',{opacity:0,y:20,duration:1,delay:.9,stagger:.12});
+  gsap.to('#name .ln:nth-child(1)',{xPercent:-8,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('#name .ln:nth-child(2)',{xPercent:8,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  // manifesto: parole che si accendono
+  var mp=$('#manifesto');mp.innerHTML=mp.textContent.split(' ').map(function(w){return '<span class="w">'+w+'</span>'}).join(' ');
+  gsap.to('#manifesto .w',{opacity:1,stagger:.1,ease:'none',scrollTrigger:{trigger:'#manifesto',start:'top 80%',end:'bottom 45%',scrub:true}});
+  // servizi: ingresso delle righe
+  gsap.from('.row',{opacity:0,x:-60,duration:.9,ease:'power3.out',stagger:.15,scrollTrigger:{trigger:'.svc .row',start:'top 85%'}});
+  // articoli: scroll orizzontale bloccato
+  var tr=$('#track');
+  var mm=gsap.matchMedia();
+  mm.add('(min-width:0px)',function(){
+    var dist=function(){return Math.max(0,tr.scrollWidth-innerWidth)};
+    var tw=gsap.to(tr,{x:function(){return -dist()},ease:'none',scrollTrigger:{trigger:'#articoli',start:'top top',end:function(){return '+='+dist()},pin:true,scrub:.8,invalidateOnRefresh:true,anticipatePin:1}});
+    gsap.utils.toArray('.card').forEach(function(c,i){
+      gsap.fromTo(c,{rotateY:22,y:50,rotateZ:i%2?2:-2},{rotateY:-8,y:0,rotateZ:0,ease:'none',scrollTrigger:{trigger:c,containerAnimation:tw,start:'left 95%',end:'left 15%',scrub:true}});
+    });
+  });
+  // percorso: linea che si disegna
+  gsap.to('#ln',{scaleY:1,ease:'none',scrollTrigger:{trigger:'#tl',start:'top 70%',end:'bottom 70%',scrub:true}});
+  gsap.from('.step',{opacity:0,x:40,duration:.8,stagger:.2,scrollTrigger:{trigger:'#tl',start:'top 75%'}});
+  // contatti: titolo che scorre
+  gsap.fromTo('#big',{xPercent:12},{xPercent:-12,ease:'none',scrollTrigger:{trigger:'.contact',start:'top bottom',end:'top 15%',scrub:true}});
+})();
+</script>
+</body>
+</html>
