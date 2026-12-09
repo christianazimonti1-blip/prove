@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#ECE7E1; --alt:#D5D5DD; --navy:#182141; --pink:#D8A0A6; --sun:#F6E6B3;
+  --bg:#ECE7E1; --alt:#D5D5DD; --navy:#182141; --pink:#D8A0A6; --sun:#F6E6B3; --message:#fadf89;
   --ink:#182141; --muted:#4A5170; --card:#F6F2EC; --line:rgba(24,33,65,.16);
   --serif:"Fraunces",Georgia,serif; --sans:"Figtree","Helvetica Neue",Arial,sans-serif;
   --ease:cubic-bezier(.22,.61,.36,1);
@@ -67,7 +67,7 @@ header.nav.line{border-bottom-color:var(--line)}
 /* hero */
 .hero{padding-top:clamp(40px,7vw,90px)}
 .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,5vw,72px);align-items:center}
-.eyebrow{display:inline-block;font-size:15px;font-weight:500;background:var(#fadf89);color:#182141;padding:6px 16px;border-radius:999px;margin-bottom:22px}
+.eyebrow{display:inline-block;font-size:15px;font-weight:500;background:var(--message);color:#182141;padding:6px 16px;border-radius:999px;margin-bottom:22px}
 .hero h1{margin-bottom:.5em}
 .rot{display:inline-grid;background:linear-gradient(var(--sun),var(--sun)) 0 90%/100% 40% no-repeat;color:#182141;padding:0 .08em}
 .rot b{grid-area:1/1;font-weight:inherit;transform:translateY(105%);opacity:0;transition:transform .7s var(--ease),opacity .7s}
